@@ -18,6 +18,7 @@ import org.eclipse.jdt.annotation.NonNullByDefault;
  * The {@link ApplianceStateDTO} class defines the DTO for the Electrolux Appliance State.
  *
  * @author Jan Gustafsson - Initial contribution
+ * @author Roberto - Oven support
  */
 @NonNullByDefault
 public class ApplianceStateDTO {
@@ -37,7 +38,6 @@ public class ApplianceStateDTO {
         return status;
     }
 
-    // You can optionally add a toString() method for easier debugging
     @Override
     public String toString() {
         return "ApplianceStateDTO{" + "applianceId='" + applianceId + '\'' + ", connectionState='" + connectionState

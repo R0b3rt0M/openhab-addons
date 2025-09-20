@@ -35,8 +35,9 @@ public class ElectroluxApplianceBindingConstants {
     public static final ThingTypeUID THING_TYPE_ELECTROLUX_PORTABLE_AIR_CONDITIONER = new ThingTypeUID(BINDING_ID,
             "portable-air-conditioner");
     public static final ThingTypeUID THING_TYPE_BRIDGE = new ThingTypeUID(BINDING_ID, "api");
-
+    public static final ThingTypeUID THING_TYPE_OVEN = new ThingTypeUID(BINDING_ID, "oven");
     // List of all common Channel ids
+    public static final String CHANNEL_APPLIANCE_STATE = "appliance-state";
     public static final String CHANNEL_DOOR_STATE = "door-state";
 
     // List of all Channel ids for Air Purifers
@@ -61,7 +62,6 @@ public class ElectroluxApplianceBindingConstants {
     public static final String CHANNEL_TIME_TO_END = "time-to-end";
     public static final String CHANNEL_APPLIANCE_UI_SW_VERSION = "appliance-ui-sw-version";
     public static final String CHANNEL_APPLIANCE_TOTAL_WORKING_TIME = "appliance-total-working-time";
-    public static final String CHANNEL_APPLIANCE_STATE = "appliance-state";
     public static final String CHANNEL_APPLIANCE_MODE = "appliance-mode";
     public static final String CHANNEL_OPTISENSE_RESULT = "optisense-result";
     public static final String CHANNEL_DETERGENT_EXTRA_DOSAGE = "detergent-extradosage";
@@ -114,4 +114,15 @@ public class ElectroluxApplianceBindingConstants {
 
     public static final Set<ThingTypeUID> SUPPORTED_THING_TYPES_UIDS = Set.of(THING_TYPE_BRIDGE,
             THING_TYPE_ELECTROLUX_AIR_PURIFIER, THING_TYPE_ELECTROLUX_WASHING_MACHINE);
+
+    // Channels for Oven
+    public static final String CHANNEL_OVEN_TARGET_TEMPERATURE = "targetTemperature";
+    public static final String CHANNEL_DISPLAY_TEMPERATURE = "displayTemperature";
+    public static final String CHANNEL_PROGRAM = "program";
+    public static final String CHANNEL_CAVITY_LIGHT = "cavityLight";
+    public static final String CHANNEL_EXECUTE_COMMAND = "executeCommand";
+    public static final String CHANNEL_RUNNING_TIME = "runningTime";
+    public static final String CHANNEL_TARGET_DURATION = "targetDuration";
+    public static final String CHANNEL_FOOD_PROBE_TEMPERATURE = "foodProbeTemperature";
+    public static final String CHANNEL_WATER_TANK = "waterTank";
 }

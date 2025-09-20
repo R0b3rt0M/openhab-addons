@@ -15,6 +15,9 @@ package org.openhab.binding.electroluxappliance.internal.dto;
 import java.time.Instant;
 
 import org.eclipse.jdt.annotation.NonNullByDefault;
+import org.eclipse.jdt.annotation.Nullable;
+
+import com.google.gson.annotations.SerializedName;
 
 /**
  * The {@link ApplianceDTO} class defines the DTO for the Electrolux Appliances.
@@ -72,6 +75,14 @@ public class ApplianceDTO {
 
     public String getCreated() {
         return created;
+    }
+
+    @Nullable
+    @SerializedName("properties")
+    private PropertiesDTO properties;
+
+    public @Nullable PropertiesDTO getProperties() {
+        return properties;
     }
 
     // Optional toString method for easier debugging and logging

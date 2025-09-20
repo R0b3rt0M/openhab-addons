@@ -101,7 +101,7 @@ public class ElectroluxApplianceBridgeHandler extends BaseBridgeHandler implemen
         // If the saved token was saved with the match config.refreshToken from the config restore it for use
         @Nullable
         String storedRefreshToken = storage.get(CURRENT_AUTH_TOKEN_STORAGE_KEY);
-        if (storedRefreshToken != null && config.refreshToken.equals(storedRefreshToken)) {
+        if (config.refreshToken.equals(storedRefreshToken)) {
             final @Nullable String savedToken = storage.get(REFRESH_AUTH_TOKEN_STORAGE_KEY);
             if (savedToken != null) {
                 onTokenUpdated(savedToken);
@@ -118,7 +118,7 @@ public class ElectroluxApplianceBridgeHandler extends BaseBridgeHandler implemen
                     getLocalizedText("error.electroluxappliance.bridge.missing-configuration-data"));
         } else if (refreshTimeInSeconds < 10) {
             updateStatus(ThingStatus.OFFLINE, ThingStatusDetail.CONFIGURATION_ERROR,
-                    getLocalizedText("error.electroluxappliance.bridge.refresh-too-short", 10));
+                    getLocalizedText("error.electroluxappliance.bridge.refresh-too-short", Integer.valueOf(10)));
         } else {
             try {
                 this.api = new ElectroluxGroupAPI(config, gson, httpClient, this, translationProvider, localeProvider);
@@ -169,7 +169,10 @@ public class ElectroluxApplianceBridgeHandler extends BaseBridgeHandler implemen
         final ElectroluxGroupAPI apiRef = api;
         if (apiRef != null) {
             if (apiRef.refresh(electroluxApplianceThings, isCommunicationError)) {
-                getThing().getThings().stream().forEach(thing -> {
+                // log di debug
+                logger.debug("Refreshed appliance data. Current map: {}", electroluxApplianceThings);
+
+                getThing().getThings().forEach(thing -> {
                     ElectroluxApplianceHandler handler = (ElectroluxApplianceHandler) thing.getHandler();
                     if (handler != null) {
                         handler.update();
@@ -210,7 +213,9 @@ public class ElectroluxApplianceBridgeHandler extends BaseBridgeHandler implemen
     private synchronized void updateNow() {
         Future<?> localRef = instantUpdate;
         if (localRef == null || localRef.isDone()) {
-            instantUpdate = scheduler.schedule(this::refreshAndUpdateStatus, 0, TimeUnit.SECONDS);
+            instantUpdate = scheduler.schedule(() -> {
+                refreshAndUpdateStatus();
+            }, 0, TimeUnit.SECONDS);
         } else {
             logger.debug("Already waiting for scheduled refresh");
         }

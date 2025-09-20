@@ -121,6 +121,8 @@ public abstract class ElectroluxApplianceHandler extends BaseThingHandler {
     protected @Nullable ApplianceDTO getApplianceDTO() {
         final Bridge bridge = getBridge();
         if (bridge != null && bridge.getHandler() instanceof ElectroluxApplianceBridgeHandler bridgeHandler) {
+            logger.debug("Handler is requesting DTO for serial number: '{}'", config.getSerialNumber());
+
             return bridgeHandler.getElectroluxApplianceThings().get(config.getSerialNumber());
         }
         return null;
