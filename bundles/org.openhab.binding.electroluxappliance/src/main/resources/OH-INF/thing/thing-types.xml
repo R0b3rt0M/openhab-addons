@@ -165,7 +165,7 @@
 	<channel-type id="status">
 		<item-type>String</item-type>
 		<label>Fetch Current Status</label>
-		<description>Used to fetch latest status from API.</description>
+		<description>Used to fetch the latest status from API.</description>
 		<state readOnly="true" pattern="%s"/>
 	</channel-type>
 
@@ -209,7 +209,7 @@
 	<channel-type id="pm1">
 		<item-type>Number:Density</item-type>
 		<label>PM1</label>
-		<description>The Particulate Matter 1 (0.001mm).</description>
+		<description>The Particulate Matter 1 (0.001 mm).</description>
 		<tags>
 			<point>Measurement</point>
 			<property>ParticulateMatter</property>
@@ -220,7 +220,7 @@
 	<channel-type id="pm2_5">
 		<item-type>Number:Density</item-type>
 		<label>PM2.5</label>
-		<description>The Particulate Matter 2.5 (0.0025mm).</description>
+		<description>The Particulate Matter 2.5 (0.0025 mm).</description>
 		<tags>
 			<point>Measurement</point>
 			<property>ParticulateMatter</property>
@@ -231,7 +231,7 @@
 	<channel-type id="pm10">
 		<item-type>Number:Density</item-type>
 		<label>PM10</label>
-		<description>The Particulate Matter 10 (0.01mm).</description>
+		<description>The Particulate Matter 10 (0.01 mm).</description>
 		<tags>
 			<point>Measurement</point>
 			<property>ParticulateMatter</property>
@@ -409,7 +409,7 @@
 	<channel-type id="water-usage">
 		<item-type unitHint="l">Number:Volume</item-type>
 		<label>Water Usage</label>
-		<description>The water usage in litres.</description>
+		<description>The water usage in liters.</description>
 		<tags>
 			<point>Measurement</point>
 			<property>Water</property>
@@ -744,7 +744,7 @@
 	<channel-type id="fourway-valve-state" advanced="true">
 		<item-type>Switch</item-type>
 		<label>Four Way Valve State</label>
-		<description>The state of the four way valve.</description>
+		<description>The state of the four-way valve.</description>
 		<category>Switch</category>
 		<tags>
 			<point>Status</point>
@@ -843,5 +843,202 @@
 			</options>
 		</state>
 	</channel-type>
+	<!--OVEN Channel Type -->
+	<channel-type id="cavity-light">
+		<item-type>Switch</item-type>
+		<label>Cavity Light</label>
+		<description>The oven's internal light.</description>
+		<category>Light</category>
+		<tags>
+			<tag>Switch</tag>
+			<tag>Light</tag>
+		</tags>
+	</channel-type>
 
+	<channel-type id="running-time">
+		<item-type unitHint="s">Number:Time</item-type>
+		<label>Running Time</label>
+		<description>The running time of the current program.</description>
+		<category>Time</category>
+		<tags>
+			<tag>Measurement</tag>
+			<tag>Duration</tag>
+		</tags>
+		<state readOnly="true" pattern="%d %unit%"/>
+	</channel-type>
+
+	<channel-type id="target-duration">
+		<item-type unitHint="s">Number:Time</item-type>
+		<label>Target Duration</label>
+		<description>The target duration for the cooking program.</description>
+		<category>Setpoint</category>
+		<tags>
+			<tag>Setpoint</tag>
+			<tag>Duration</tag>
+		</tags>
+		<state readOnly="false" pattern="%d %unit%"/>
+	</channel-type>
+
+	<channel-type id="water-tank-status">
+		<item-type>String</item-type>
+		<label>Water Tank Status</label>
+		<description>The status of the steam water tank.</description>
+		<category>Status</category>
+		<state readOnly="true">
+			<options>
+				<option value="STEAM_TANK_FULL">Full</option>
+				<option value="STEAM_TANK_EMPTY">Empty</option>
+			</options>
+		</state>
+	</channel-type>
+
+	<channel-type id="food-probe-status">
+		<item-type>String</item-type>
+		<label>Food Probe Status</label>
+		<description>The insertion state of the food probe.</description>
+		<category>Status</category>
+		<state readOnly="true">
+			<options>
+				<option value="INSERTED">Inserted</option>
+				<option value="NOT_INSERTED">Not Inserted</option>
+			</options>
+		</state>
+	</channel-type>
+
+	<channel-type id="oven-program">
+		<item-type>String</item-type>
+		<label>Program</label>
+		<description>Select the oven cooking program.</description>
+		<category>Control</category>
+		<state readOnly="false">
+			<options>
+				<option value="NO_PROGRAM">No Program</option>
+				<option value="CONVENTIONAL_COOKING">Conventional Cooking</option>
+				<option value="TRUE_FAN">True Fan Cooking</option>
+				<option value="MOIST_FAN_BAKING">Moist Fan Baking</option>
+				<option value="PIZZA">Pizza</option>
+				<option value="GRILL">Grill</option>
+				<option value="GRILL_FAN">Turbo Grill</option>
+				<option value="BOTTOM">Bottom Heat</option>
+				<option value="FROZEN_FOOD">Frozen Food</option>
+				<option value="DIRECT_STEAM">Steam Cooking</option>
+			</options>
+		</state>
+	</channel-type>
+
+	<channel-type id="oven-command">
+		<item-type>String</item-type>
+		<label>Command</label>
+		<description>Send a command to the oven (e.g., START, STOPRESET).</description>
+		<category>Control</category>
+		<tags>
+			<tag>Control</tag>
+		</tags>
+		<state readOnly="false">
+			<options>
+				<option value="START">Start</option>
+				<option value="STOPRESET">Stop / Reset</option>
+			</options>
+		</state>
+	</channel-type>
+
+	<channel-type id="target-temperature-oven">
+		<item-type>Number:Temperature</item-type>
+		<label>Target Temperature</label>
+		<description>The target cooking temperature.</description>
+		<category>Setpoint</category>
+		<tags>
+			<tag>Setpoint</tag>
+			<tag>Temperature</tag>
+		</tags>
+		<state readOnly="false" pattern="%.1f %unit%" min="30" max="300" step="5"/>
+	</channel-type>
+
+	<channel-type id="target-food-probe-temperature">
+		<item-type>Number:Temperature</item-type>
+		<label>Target Food Probe Temperature</label>
+		<description>The target temperature for the food probe.</description>
+		<category>Setpoint</category>
+		<tags>
+			<tag>Setpoint</tag>
+			<tag>Temperature</tag>
+		</tags>
+		<state readOnly="false" pattern="%.0f %unit%" min="30" max="99" step="1"/>
+	</channel-type>
+
+	<channel-type id="display-food-probe-temperature">
+		<item-type>Number:Temperature</item-type>
+		<label>Current Food Probe Temperature</label>
+		<description>The current temperature measured by the food probe.</description>
+		<category>Temperature</category>
+		<state readOnly="true" pattern="%.1f %unit%"/>
+	</channel-type>
+
+	<channel-type id="remote-control-status">
+		<item-type>String</item-type>
+		<label>Remote Control Status</label>
+		<category>Status</category>
+		<state readOnly="true"/>
+	</channel-type>
+
+	<channel-type id="process-phase">
+		<item-type>String</item-type>
+		<label>Process Phase</label>
+		<category>Status</category>
+		<state readOnly="true"/>
+	</channel-type>
+
+	<channel-type id="alerts-status">
+		<item-type>String</item-type>
+		<label>Alerts</label>
+		<description>Shows active appliance alerts.</description>
+		<category>Status</category>
+		<state readOnly="true"/>
+	</channel-type>
+
+	<thing-type id="oven">
+		<supported-bridge-type-refs>
+			<bridge-type-ref id="api"/>
+		</supported-bridge-type-refs>
+		<label>Electrolux Oven</label>
+		<description>This thing represents an Electrolux Oven.</description>
+		<category>oven</category>
+		<semantic-equipment-tag>Oven</semantic-equipment-tag>
+
+		<channels>
+			<channel id="applianceState" typeId="appliance-state"/>
+			<channel id="doorState" typeId="door-state"/>
+			<channel id="displayTemperature" typeId="temperature">
+				<label>Current Cavity Temperature</label>
+			</channel>
+			<channel id="remoteControl" typeId="remote-control-status"/>
+			<channel id="executeCommand" typeId="oven-command"/>
+			<channel id="program" typeId="oven-program"/>
+			<channel id="targetTemperature" typeId="target-temperature-oven"/>
+			<channel id="targetFoodProbeTemperature" typeId="target-food-probe-temperature"/>
+			<channel id="displayFoodProbeTemperature" typeId="display-food-probe-temperature"/>
+			<channel id="targetDuration" typeId="target-duration"/>
+			<channel id="runningTime" typeId="running-time"/>
+			<channel id="cavityLight" typeId="cavity-light"/>
+			<channel id="waterTank" typeId="water-tank-status"/>
+			<channel id="timeToEnd" typeId="time-to-end"/>
+			<channel id="foodProbeState" typeId="food-probe-status"/>
+			<channel id="processPhase" typeId="process-phase"/>
+			<channel id="alerts" typeId="alerts-status"/>
+		</channels>
+
+		<properties>
+			<property name="vendor">Electrolux</property>
+		</properties>
+
+		<representation-property>serialNumber</representation-property>
+
+		<config-description>
+			<!--suppress GrazieInspection -->
+			<parameter name="serialNumber" type="text" required="true">
+				<label>Serial Number</label>
+				<description>The serial number of the appliance.</description>
+			</parameter>
+		</config-description>
+	</thing-type>
 </thing:thing-descriptions>

@@ -34,12 +34,14 @@ public class ElectroluxApplianceBindingConstants {
             "washing-machine");
     public static final ThingTypeUID THING_TYPE_ELECTROLUX_PORTABLE_AIR_CONDITIONER = new ThingTypeUID(BINDING_ID,
             "portable-air-conditioner");
+    public static final ThingTypeUID THING_TYPE_ELECTROLUX_OVEN = new ThingTypeUID(BINDING_ID, "oven");
+
     public static final ThingTypeUID THING_TYPE_BRIDGE = new ThingTypeUID(BINDING_ID, "api");
 
     // List of all common Channel ids
     public static final String CHANNEL_DOOR_STATE = "door-state";
 
-    // List of all Channel ids for Air Purifers
+    // List of all Channel ids for Air Purifiers
     public static final String CHANNEL_STATUS = "status";
     public static final String CHANNEL_TEMPERATURE = "temperature";
     public static final String CHANNEL_HUMIDITY = "humidity";
@@ -96,14 +98,23 @@ public class ElectroluxApplianceBindingConstants {
     public static final String CHANNEL_ON_TIMER_TIME = "on-timer-time";
     public static final String CHANNEL_FILTER_STATE = "filter-state";
 
+    // NUOVO BLOCCO: Channel ids per il Forno
+    public static final String CHANNEL_OVEN_EXECUTE_COMMAND = "executeCommand";
+    public static final String CHANNEL_OVEN_PROGRAM = "program";
+    public static final String CHANNEL_OVEN_TARGET_FOOD_PROBE_TEMPERATURE = "targetFoodProbeTemperature";
+    public static final String CHANNEL_OVEN_DISPLAY_FOOD_PROBE_TEMPERATURE = "displayFoodProbeTemperature";
+    public static final String CHANNEL_OVEN_TARGET_DURATION = "targetDuration";
+    public static final String CHANNEL_OVEN_RUNNING_TIME = "runningTime";
+    public static final String CHANNEL_OVEN_CAVITY_LIGHT = "cavityLight";
+    public static final String CHANNEL_OVEN_WATER_TANK = "waterTank";
+    public static final String CHANNEL_OVEN_FOOD_PROBE_STATE = "foodProbeState";
+    // Nota: I canali comuni come 'applianceState', 'doorState' e 'displayTemperature'
+    // usano le costanti già definite sopra (es. CHANNEL_APPLIANCE_STATE).
+
     // List of all Properties ids
-    public static final String PROPERTY_BRAND = "brand";
     public static final String PROPERTY_COLOUR = "colour";
-    public static final String PROPERTY_MODEL = "model";
     public static final String PROPERTY_DEVICE = "device";
-    public static final String PROPERTY_FW_VERSION = "fwVersion";
     public static final String PROPERTY_SERIAL_NUMBER = "serialNumber";
-    public static final String PROPERTY_WORKMODE = "workmode";
     public static final String PROPERTY_NIU_FW_VERSION = "nioFwVersion";
     public static final String PROPERTY_MCU_FW_VERSION = "mcuFwVersion";
 
@@ -112,6 +123,7 @@ public class ElectroluxApplianceBindingConstants {
     public static final String COMMAND_WORKMODE_AUTO = "Auto";
     public static final String COMMAND_WORKMODE_MANUAL = "Manual";
 
+    // AGGIORNATO: Aggiunto il nuovo Thing Type del forno al Set
     public static final Set<ThingTypeUID> SUPPORTED_THING_TYPES_UIDS = Set.of(THING_TYPE_BRIDGE,
-            THING_TYPE_ELECTROLUX_AIR_PURIFIER, THING_TYPE_ELECTROLUX_WASHING_MACHINE);
+            THING_TYPE_ELECTROLUX_AIR_PURIFIER, THING_TYPE_ELECTROLUX_WASHING_MACHINE, THING_TYPE_ELECTROLUX_OVEN);
 }

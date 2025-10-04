@@ -50,9 +50,10 @@ import com.google.gson.GsonBuilder;
 public class ElectroluxApplianceHandlerFactory extends BaseThingHandlerFactory {
 
     private static final Set<ThingTypeUID> SUPPORTED_THING_TYPES_UIDS = Set.of(THING_TYPE_ELECTROLUX_AIR_PURIFIER,
-            THING_TYPE_ELECTROLUX_WASHING_MACHINE, THING_TYPE_ELECTROLUX_PORTABLE_AIR_CONDITIONER, THING_TYPE_BRIDGE);
+            THING_TYPE_ELECTROLUX_WASHING_MACHINE, THING_TYPE_ELECTROLUX_PORTABLE_AIR_CONDITIONER,
+            THING_TYPE_ELECTROLUX_OVEN, THING_TYPE_BRIDGE);
     private final Gson gson;
-    private HttpClient httpClient;
+    private final HttpClient httpClient;
     private final TranslationProvider translationProvider;
     private final LocaleProvider localeProvider;
     private final StorageService storageService;
@@ -78,6 +79,7 @@ public class ElectroluxApplianceHandlerFactory extends BaseThingHandlerFactory {
     protected @Nullable ThingHandler createHandler(Thing thing) {
         ThingTypeUID thingTypeUID = thing.getThingTypeUID();
 
+        // Nota: lo storage non sembra essere usato dal tuo OvenHandler, quindi non lo passiamo.
         final Storage<String> storage = storageService.getStorage(thing.getUID().toString(),
                 String.class.getClassLoader());
 
@@ -87,6 +89,8 @@ public class ElectroluxApplianceHandlerFactory extends BaseThingHandlerFactory {
             return new ElectroluxWashingMachineHandler(thing, translationProvider, localeProvider);
         } else if (THING_TYPE_ELECTROLUX_PORTABLE_AIR_CONDITIONER.equals(thingTypeUID)) {
             return new ElectroluxPortableAirConditionerHandler(thing, translationProvider, localeProvider, storage);
+        } else if (THING_TYPE_ELECTROLUX_OVEN.equals(thingTypeUID)) {
+            return new ElectroluxOvenHandler(thing, translationProvider, localeProvider);
         } else if (THING_TYPE_BRIDGE.equals(thingTypeUID)) {
             return new ElectroluxApplianceBridgeHandler((Bridge) thing, httpClient, gson, translationProvider,
                     localeProvider, storage);

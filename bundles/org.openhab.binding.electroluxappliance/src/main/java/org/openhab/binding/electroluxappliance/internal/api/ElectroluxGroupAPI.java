@@ -35,6 +35,7 @@ import org.openhab.binding.electroluxappliance.internal.dto.AirPurifierStateDTO;
 import org.openhab.binding.electroluxappliance.internal.dto.ApplianceDTO;
 import org.openhab.binding.electroluxappliance.internal.dto.ApplianceInfoDTO;
 import org.openhab.binding.electroluxappliance.internal.dto.ApplianceStateDTO;
+import org.openhab.binding.electroluxappliance.internal.dto.OvenStateDTO;
 import org.openhab.binding.electroluxappliance.internal.dto.PortableAirConditionerStateDTO;
 import org.openhab.binding.electroluxappliance.internal.dto.WashingMachineStateDTO;
 import org.openhab.binding.electroluxappliance.internal.listener.TokenUpdateListener;
@@ -73,8 +74,10 @@ public class ElectroluxGroupAPI {
     private final HttpClient httpClient;
     private final ElectroluxApplianceBridgeConfiguration configuration;
     private String accessToken = "";
-    // Force a token refresh on the first API call after startup, so the (possibly rotated) refresh token is validated
-    // with a clean token request instead of relying on an empty-Bearer request that returns 401.
+    // Force a token refresh on the first API call after startup, so the (possibly
+    // rotated) refresh token is validated
+    // with a clean token request instead of relying on an empty-Bearer request that
+    // returns 401.
     private Instant tokenExpiry = Instant.MIN;
     private final TokenUpdateListener tokenUpdateListener;
     private final TranslationProvider translationProvider;
@@ -102,49 +105,53 @@ public class ElectroluxGroupAPI {
         try {
             if (Instant.now().isAfter(this.tokenExpiry) || isCommunicationError) {
                 logger.debug("Is communication error: {}", isCommunicationError);
-                // Refresh since token has expired
                 refreshToken();
             } else {
                 logger.debug("Now: {} Token expiry: {}", Instant.now(), this.tokenExpiry);
             }
-            // Get all appliances
+
             String json = getAppliances();
             ApplianceDTO[] dtos = gson.fromJson(json, ApplianceDTO[].class);
+
             if (dtos != null) {
                 for (ApplianceDTO dto : dtos) {
                     String applianceId = dto.getApplianceId();
-                    // Get appliance info
-                    String jsonApplianceInfo = getApplianceInfo(applianceId);
                     Instant retrievalTs = Instant.now();
+
+                    String jsonApplianceInfo = getApplianceInfo(applianceId);
                     ApplianceInfoDTO applianceInfo = gson.fromJson(jsonApplianceInfo, ApplianceInfoDTO.class);
+
+                    // Reintroduciamo il controllo 'null' per soddisfare il compilatore
                     if (applianceInfo != null) {
                         dto.setApplianceInfo(applianceInfo);
-                        if ("AIR_PURIFIER".equals(applianceInfo.getApplianceInfo().getDeviceType())) {
-                            // Get appliance state
-                            String jsonApplianceState = getApplianceState(applianceId);
-                            ApplianceStateDTO applianceState = gson.fromJson(jsonApplianceState,
-                                    AirPurifierStateDTO.class);
-                            if (applianceState != null) {
-                                dto.setApplianceState(applianceState, retrievalTs);
-                            }
-                            electroluxApplianceThings.put(applianceInfo.getApplianceInfo().getSerialNumber(), dto);
-                        } else if ("WASHING_MACHINE".equals(applianceInfo.getApplianceInfo().getDeviceType())) {
-                            // Get appliance state
-                            String jsonApplianceState = getApplianceState(applianceId);
-                            ApplianceStateDTO applianceState = gson.fromJson(jsonApplianceState,
-                                    WashingMachineStateDTO.class);
-                            if (applianceState != null) {
-                                dto.setApplianceState(applianceState, retrievalTs);
-                            }
-                            electroluxApplianceThings.put(applianceInfo.getApplianceInfo().getSerialNumber(), dto);
-                        } else if ("PORTABLE_AIR_CONDITIONER"
-                                .equals(applianceInfo.getApplianceInfo().getDeviceType())) {
-                            String jsonApplianceState = getApplianceState(applianceId);
-                            ApplianceStateDTO applianceState = gson.fromJson(jsonApplianceState,
-                                    PortableAirConditionerStateDTO.class);
-                            if (applianceState != null) {
-                                dto.setApplianceState(applianceState, retrievalTs);
-                            }
+
+                        String deviceType = applianceInfo.getApplianceInfo().getDeviceType();
+                        String jsonApplianceState = getApplianceState(applianceId);
+                        ApplianceStateDTO applianceState = null;
+
+                        switch (deviceType) {
+                            case "AIR_PURIFIER":
+                                applianceState = gson.fromJson(jsonApplianceState, AirPurifierStateDTO.class);
+                                break;
+                            case "WASHING_MACHINE":
+                                applianceState = gson.fromJson(jsonApplianceState, WashingMachineStateDTO.class);
+                                break;
+                            case "PORTABLE_AIR_CONDITIONER":
+                                applianceState = gson.fromJson(jsonApplianceState,
+                                        PortableAirConditionerStateDTO.class);
+                                break;
+                            case "BUILT-IN OVEN":
+                                applianceState = gson.fromJson(jsonApplianceState, OvenStateDTO.class);
+                                break;
+                            default:
+                                logger.debug("Unsupported deviceType '{}' found for applianceId {}", deviceType,
+                                        applianceId);
+
+                                continue;
+                        }
+
+                        if (applianceState != null) {
+                            dto.setApplianceState(applianceState, retrievalTs);
                             electroluxApplianceThings.put(applianceInfo.getApplianceInfo().getSerialNumber(), dto);
                         }
                     }
@@ -246,7 +253,8 @@ public class ElectroluxGroupAPI {
             return false;
         }
 
-        // If the capability on the device does not support readwrite then we cant set it
+        // If the capability on the device does not support readwrite, then we cant set
+        // it
         if (!capability.getAccess().equals("readwrite")) {
             logger.warn("{}",
                     getLocalizedText("error.electroluxappliance.api.capability.no-read-write", capbilityNmae));
@@ -258,7 +266,7 @@ public class ElectroluxGroupAPI {
         // Determine the capability type for further processing
         switch (capability.getType()) {
             case "string":
-                // If it's a string typically there is a range of values allowed.
+                // If it's a string, typically there are a range of values allowed.
                 String command = value;
                 if (!capability.getValuesContains(command)) {
                     // try forcing uppercase as all commands are for the PAC units
@@ -273,7 +281,7 @@ public class ElectroluxGroupAPI {
                 break;
             case "temperature":
             case "number":
-                int valNum = Integer.MIN_VALUE;
+                int valNum;
                 try {
                     valNum = Integer.parseInt(value);
                 } catch (NumberFormatException nfe) {
@@ -292,7 +300,8 @@ public class ElectroluxGroupAPI {
                     return false;
                 }
 
-                // If step is defined ensure the transmitted value is rounded to the nearest step
+                // If a step is defined, ensure the transmitted value is rounded to the nearest
+                // step
                 if (capability.getIsReadStep()) {
                     int remainder = valNum % capability.getStep();
                     if (remainder != 0) {
@@ -337,7 +346,7 @@ public class ElectroluxGroupAPI {
                     h.add(HttpHeader.CONTENT_TYPE, MediaType.APPLICATION_JSON);
                 });
 
-        logger.trace("HTTP Request {}.", request.toString());
+        logger.trace("HTTP Request {}.", request);
 
         return request;
     }
@@ -368,9 +377,12 @@ public class ElectroluxGroupAPI {
         } catch (InterruptedException | TimeoutException e) {
             throw new ElectroluxApplianceException(e);
         } catch (ExecutionException e) {
-            // The Electrolux token endpoint returns HTTP 401 without a WWW-Authenticate header (a violation of
-            // RFC 7235), which makes Jetty throw an HttpResponseException wrapped in an ExecutionException instead of
-            // returning the response. Extract the status from the cause so a 401 can be reported explicitly.
+            // The Electrolux token endpoint returns HTTP 401 without a WWW-Authenticate
+            // header (a violation of
+            // RFC 7235), which makes Jetty throw an HttpResponseException wrapped in an
+            // ExecutionException instead of
+            // returning the response. Extract the status from the cause so a 401 can be
+            // reported explicitly.
             if (e.getCause() instanceof HttpResponseException httpResponseException
                     && httpResponseException.getResponse().getStatus() == HttpStatus.UNAUTHORIZED_401) {
                 throw new ElectroluxApplianceException(
@@ -393,7 +405,7 @@ public class ElectroluxGroupAPI {
 
                     ContentResponse response = request.send();
                     String content = response.getContentAsString();
-                    logger.trace("API response: {}", content);
+                    logger.trace("Logging API response: {}", content);
 
                     if (response.getStatus() != HttpStatus.OK_200) {
                         logger.debug("getFromApi failed, HTTP status: {}", response.getStatus());
@@ -404,7 +416,8 @@ public class ElectroluxGroupAPI {
                 } catch (TimeoutException e) {
                     logger.debug("TimeoutException error in get: {}", e.getMessage());
                 } catch (ExecutionException e) {
-                    // A 401 is thrown as an HttpResponseException because the API omits the WWW-Authenticate
+                    // A 401 is thrown as an HttpResponseException because the API omits the
+                    // WWW-Authenticate
                     // header. Refresh the token so the next retry uses a valid access token.
                     if (e.getCause() instanceof HttpResponseException httpResponseException
                             && httpResponseException.getResponse().getStatus() == HttpStatus.UNAUTHORIZED_401) {
@@ -470,7 +483,8 @@ public class ElectroluxGroupAPI {
                 } catch (TimeoutException | InterruptedException e) {
                     logger.warn("{}", getLocalizedText("error.electroluxappliance.api.get-timeout"));
                 } catch (ExecutionException e) {
-                    // A 401 is thrown as an HttpResponseException because the API omits the WWW-Authenticate
+                    // A 401 is thrown as an HttpResponseException because the API omits the
+                    // WWW-Authenticate
                     // header. Refresh the token so the next retry uses a valid access token.
                     if (e.getCause() instanceof HttpResponseException httpResponseException
                             && httpResponseException.getResponse().getStatus() == HttpStatus.UNAUTHORIZED_401) {
@@ -485,5 +499,61 @@ public class ElectroluxGroupAPI {
             throw new ElectroluxApplianceException(e);
         }
         return false;
+    }
+
+    // --- NUOVI METODI PER IL FORNO (OVEN) ---
+
+    public void setOvenTemperature(String applianceId, double temperature) {
+        String commandJSON = "{ \"targetTemperatureC\": " + temperature + " }";
+        try {
+            sendCommand(commandJSON, applianceId);
+        } catch (ElectroluxApplianceException e) {
+            logger.warn("Failed to set oven temperature: {}", e.getMessage());
+        }
+    }
+
+    public void setOvenProgram(String applianceId, String program) {
+        String commandJSON = "{ \"program\": \"" + program + "\" }";
+        try {
+            sendCommand(commandJSON, applianceId);
+        } catch (ElectroluxApplianceException e) {
+            logger.warn("Failed to set oven program: {}", e.getMessage());
+        }
+    }
+
+    public void setOvenLight(String applianceId, boolean isOn) {
+        String commandJSON = "{ \"cavityLight\": " + isOn + " }";
+        try {
+            sendCommand(commandJSON, applianceId);
+        } catch (ElectroluxApplianceException e) {
+            logger.warn("Failed to set oven light: {}", e.getMessage());
+        }
+    }
+
+    public void executeOvenCommand(String applianceId, String command) {
+        String commandJSON = "{ \"executeCommand\": \"" + command + "\" }";
+        try {
+            sendCommand(commandJSON, applianceId);
+        } catch (ElectroluxApplianceException e) {
+            logger.warn("Failed to execute oven command: {}", e.getMessage());
+        }
+    }
+
+    public void setOvenDuration(String applianceId, int durationInSeconds) {
+        String commandJSON = "{ \"targetDuration\": " + durationInSeconds + " }";
+        try {
+            sendCommand(commandJSON, applianceId);
+        } catch (ElectroluxApplianceException e) {
+            logger.warn("Failed to set oven duration: {}", e.getMessage());
+        }
+    }
+
+    public void setOvenFoodProbeTemperature(String applianceId, double temperature) {
+        String commandJSON = "{ \"targetFoodProbeTemperatureC\": " + temperature + " }";
+        try {
+            sendCommand(commandJSON, applianceId);
+        } catch (ElectroluxApplianceException e) {
+            logger.warn("Failed to set oven food probe temperature: {}", e.getMessage());
+        }
     }
 }
