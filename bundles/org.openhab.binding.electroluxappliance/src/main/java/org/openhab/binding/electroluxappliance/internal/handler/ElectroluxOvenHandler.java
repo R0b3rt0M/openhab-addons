@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2010-2025 Contributors to the openHAB project
+ * Copyright (c) 2010-2026 Contributors to the openHAB project
  *
  * See the NOTICE file(s) distributed with this work for additional
  * information.
@@ -46,11 +46,11 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 /**
- * The {@link OvenStateDTO} class defines the DTO for the Electrolux Ovens.
+ * The {@link ElectroluxOvenHandler} is responsible for handling commands and updating
+ * the state of Electrolux Ovens.
  *
  * @author R0b3rt0M - Initial contribution
  */
-
 @NonNullByDefault
 public class ElectroluxOvenHandler extends ElectroluxApplianceHandler {
 
@@ -189,11 +189,10 @@ public class ElectroluxOvenHandler extends ElectroluxApplianceHandler {
             case CHANNEL_OVEN_RUNNING_TIME -> new QuantityType<>(reported.getRunningTime(), Units.SECOND);
             case CHANNEL_OVEN_TARGET_DURATION -> new QuantityType<>(reported.getTargetDuration(), Units.SECOND);
             case CHANNEL_OVEN_TARGET_FOOD_PROBE_TEMPERATURE ->
-                new QuantityType<>(reported.getTargetFoodProbeTemperatureC(), SIUnits.CELSIUS);
+                    new QuantityType<>(reported.getTargetFoodProbeTemperatureC(), SIUnits.CELSIUS);
             case CHANNEL_OVEN_FOOD_PROBE_STATE -> new StringType(reported.getFoodProbeInsertionState());
             case CHANNEL_OVEN_WATER_TANK -> new StringType(reported.getWaterTankEmpty());
             case CHANNEL_OVEN_DISPLAY_FOOD_PROBE_TEMPERATURE -> {
-                // Data for displayFoodProbeTemperatureC is not provided by the current API response.
                 final @Nullable Double temp = reported.getDisplayFoodProbeTemperatureC();
                 yield temp != null ? new QuantityType<>(temp, SIUnits.CELSIUS) : UnDefType.UNDEF;
             }

@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2010-2025 Contributors to the openHAB project
+ * Copyright (c) 2010-2026 Contributors to the openHAB project
  *
  * See the NOTICE file(s) distributed with this work for additional
  * information.
@@ -20,7 +20,6 @@ import org.eclipse.jdt.annotation.Nullable;
  *
  * @author R0b3rt0M - Initial contribution
  */
-
 @NonNullByDefault
 public class OvenStateDTO extends ApplianceStateDTO {
 
@@ -30,6 +29,9 @@ public class OvenStateDTO extends ApplianceStateDTO {
         return properties;
     }
 
+    /**
+     * Represents the properties object in the JSON response.
+     */
     public static class Properties {
         private final Reported reported = new Reported();
 
@@ -38,6 +40,9 @@ public class OvenStateDTO extends ApplianceStateDTO {
         }
     }
 
+    /**
+     * Represents the reported state and telemetry data of the oven.
+     */
     @SuppressWarnings({ "FieldCanBeLocal", "FieldMayBeFinal", "CanBeFinal" })
     public static class Reported {
         private final ApplianceInfo applianceInfo = new ApplianceInfo();
@@ -61,18 +66,15 @@ public class OvenStateDTO extends ApplianceStateDTO {
         private @Nullable Double displayFoodProbeTemperatureC;
         private int timeToEnd;
 
-        // --- Getters per tutti i campi del Forno ---
         public ApplianceInfo getApplianceInfo() {
             return applianceInfo;
         }
 
         public String getDoorState() {
-
             return doorState;
         }
 
         public String getRemoteControl() {
-
             return remoteControl;
         }
 
@@ -97,7 +99,6 @@ public class OvenStateDTO extends ApplianceStateDTO {
         }
 
         public String getApplianceState() {
-
             return applianceState;
         }
 
@@ -106,7 +107,6 @@ public class OvenStateDTO extends ApplianceStateDTO {
         }
 
         public String getFoodProbeInsertionState() {
-
             return foodProbeInsertionState;
         }
 
@@ -115,7 +115,6 @@ public class OvenStateDTO extends ApplianceStateDTO {
         }
 
         public String getWaterTankEmpty() {
-
             return waterTankEmpty;
         }
 
@@ -128,7 +127,6 @@ public class OvenStateDTO extends ApplianceStateDTO {
         }
 
         public String getConnectivityState() {
-
             return connectivityState;
         }
 
@@ -145,13 +143,13 @@ public class OvenStateDTO extends ApplianceStateDTO {
         }
 
         public String getProcessPhase() {
-
             return processPhase;
         }
     }
 
-    // --- Classi Annidate per oggetti JSON complessi ---
-
+    /**
+     * Represents the basic appliance information section within the reported state.
+     */
     @SuppressWarnings({ "FieldCanBeLocal", "FieldMayBeFinal", "CanBeFinal" })
     public static class ApplianceInfo {
         private String applianceType = "";
@@ -166,6 +164,9 @@ public class OvenStateDTO extends ApplianceStateDTO {
         }
     }
 
+    /**
+     * Represents the network interface and connectivity details of the appliance.
+     */
     @SuppressWarnings({ "FieldCanBeLocal", "FieldMayBeFinal", "CanBeFinal" })
     public static class NetworkInterface {
         private String swVersion = "";
