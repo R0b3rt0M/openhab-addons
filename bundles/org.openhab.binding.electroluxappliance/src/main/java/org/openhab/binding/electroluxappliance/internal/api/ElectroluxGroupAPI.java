@@ -58,6 +58,7 @@ import jakarta.ws.rs.core.MediaType;
  * The {@link ElectroluxGroupAPI} class defines the Elextrolux Group API
  *
  * @author Jan Gustafsson - Initial contribution
+ * @author Roberto Modica - Oven support and API improvements
  */
 @NonNullByDefault
 public class ElectroluxGroupAPI {
@@ -85,8 +86,8 @@ public class ElectroluxGroupAPI {
     private final Bundle bundle;
 
     public ElectroluxGroupAPI(ElectroluxApplianceBridgeConfiguration configuration, Gson gson, HttpClient httpClient,
-            TokenUpdateListener listener, @Reference TranslationProvider translationProvider,
-            @Reference LocaleProvider localeProvider) {
+                              TokenUpdateListener listener, @Reference TranslationProvider translationProvider,
+                              @Reference LocaleProvider localeProvider) {
         this.gson = gson;
         this.configuration = configuration;
         this.httpClient = httpClient;
@@ -121,7 +122,6 @@ public class ElectroluxGroupAPI {
                     String jsonApplianceInfo = getApplianceInfo(applianceId);
                     ApplianceInfoDTO applianceInfo = gson.fromJson(jsonApplianceInfo, ApplianceInfoDTO.class);
 
-                    // Reintroduciamo il controllo 'null' per soddisfare il compilatore
                     if (applianceInfo != null) {
                         dto.setApplianceInfo(applianceInfo);
 
@@ -240,7 +240,7 @@ public class ElectroluxGroupAPI {
     }
 
     public boolean sendCapabilityRequest(final String applianceId, final String capbilityNmae,
-            final @Nullable ApplianceDTO dto, final String value) {
+                                         final @Nullable ApplianceDTO dto, final String value) {
         if (dto == null) {
             logger.warn("{}", getLocalizedText("error.electroluxappliance.api.capability.unknown-dto", capbilityNmae));
             return false;
@@ -501,7 +501,7 @@ public class ElectroluxGroupAPI {
         return false;
     }
 
-    // --- NUOVI METODI PER IL FORNO (OVEN) ---
+    // --- Oven API Methods ---
 
     public void setOvenTemperature(String applianceId, double temperature) {
         String commandJSON = "{ \"targetTemperatureC\": " + temperature + " }";
