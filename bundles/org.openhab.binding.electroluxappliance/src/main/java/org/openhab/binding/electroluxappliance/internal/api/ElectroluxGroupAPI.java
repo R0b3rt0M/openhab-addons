@@ -86,8 +86,8 @@ public class ElectroluxGroupAPI {
     private final Bundle bundle;
 
     public ElectroluxGroupAPI(ElectroluxApplianceBridgeConfiguration configuration, Gson gson, HttpClient httpClient,
-                              TokenUpdateListener listener, @Reference TranslationProvider translationProvider,
-                              @Reference LocaleProvider localeProvider) {
+            TokenUpdateListener listener, @Reference TranslationProvider translationProvider,
+            @Reference LocaleProvider localeProvider) {
         this.gson = gson;
         this.configuration = configuration;
         this.httpClient = httpClient;
@@ -240,7 +240,7 @@ public class ElectroluxGroupAPI {
     }
 
     public boolean sendCapabilityRequest(final String applianceId, final String capbilityNmae,
-                                         final @Nullable ApplianceDTO dto, final String value) {
+            final @Nullable ApplianceDTO dto, final String value) {
         if (dto == null) {
             logger.warn("{}", getLocalizedText("error.electroluxappliance.api.capability.unknown-dto", capbilityNmae));
             return false;

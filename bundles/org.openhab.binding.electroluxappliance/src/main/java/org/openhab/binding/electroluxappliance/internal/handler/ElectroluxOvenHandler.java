@@ -189,7 +189,7 @@ public class ElectroluxOvenHandler extends ElectroluxApplianceHandler {
             case CHANNEL_OVEN_RUNNING_TIME -> new QuantityType<>(reported.getRunningTime(), Units.SECOND);
             case CHANNEL_OVEN_TARGET_DURATION -> new QuantityType<>(reported.getTargetDuration(), Units.SECOND);
             case CHANNEL_OVEN_TARGET_FOOD_PROBE_TEMPERATURE ->
-                    new QuantityType<>(reported.getTargetFoodProbeTemperatureC(), SIUnits.CELSIUS);
+                new QuantityType<>(reported.getTargetFoodProbeTemperatureC(), SIUnits.CELSIUS);
             case CHANNEL_OVEN_FOOD_PROBE_STATE -> new StringType(reported.getFoodProbeInsertionState());
             case CHANNEL_OVEN_WATER_TANK -> new StringType(reported.getWaterTankEmpty());
             case CHANNEL_OVEN_DISPLAY_FOOD_PROBE_TEMPERATURE -> {
