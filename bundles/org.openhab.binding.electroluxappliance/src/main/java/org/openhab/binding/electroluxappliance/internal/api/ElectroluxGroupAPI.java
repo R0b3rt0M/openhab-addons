@@ -300,8 +300,7 @@ public class ElectroluxGroupAPI {
                     return false;
                 }
 
-                // If a step is defined, ensure the transmitted value is rounded to the nearest
-                // step
+                // If a step is defined, ensure the transmitted value is rounded to the nearest step
                 if (capability.getIsReadStep()) {
                     int remainder = valNum % capability.getStep();
                     if (remainder != 0) {
