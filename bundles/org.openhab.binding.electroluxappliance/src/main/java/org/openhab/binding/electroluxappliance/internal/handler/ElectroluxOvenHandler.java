@@ -154,11 +154,11 @@ public class ElectroluxOvenHandler extends ElectroluxApplianceHandler {
             if ("Connected".equalsIgnoreCase(dto.getApplianceState().getConnectionState())) {
                 updateStatus(ThingStatus.ONLINE);
             } else {
-                updateStatus(ThingStatus.OFFLINE, ThingStatusDetail.COMMUNICATION_ERROR,
+                updateStatus(ThingStatusDetail.COMMUNICATION_ERROR,
                         getLocalizedText("error.electroluxappliance.appliance-not-connected"));
             }
         } else {
-            updateStatus(ThingStatus.OFFLINE, ThingStatusDetail.COMMUNICATION_ERROR,
+            updateStatus(ThingStatusDetail.COMMUNICATION_ERROR,
                     getLocalizedText("error.electroluxappliance.dto-is-null"));
         }
     }

@@ -43,7 +43,6 @@ public class OvenStateDTO extends ApplianceStateDTO {
     /**
      * Represents the reported state and telemetry data of the oven.
      */
-    @SuppressWarnings({ "FieldCanBeLocal", "FieldMayBeFinal", "CanBeFinal" })
     public static class Reported {
         private final ApplianceInfo applianceInfo = new ApplianceInfo();
         private String program = "";
@@ -150,7 +149,6 @@ public class OvenStateDTO extends ApplianceStateDTO {
     /**
      * Represents the basic appliance information section within the reported state.
      */
-    @SuppressWarnings({ "FieldCanBeLocal", "FieldMayBeFinal", "CanBeFinal" })
     public static class ApplianceInfo {
         private String applianceType = "";
         private String capabilityHash = "";
@@ -167,7 +165,6 @@ public class OvenStateDTO extends ApplianceStateDTO {
     /**
      * Represents the network interface and connectivity details of the appliance.
      */
-    @SuppressWarnings({ "FieldCanBeLocal", "FieldMayBeFinal", "CanBeFinal" })
     public static class NetworkInterface {
         private String swVersion = "";
         private String otaState = "";
